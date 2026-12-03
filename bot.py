@@ -8,6 +8,82 @@ load_dotenv()
 bot = discord.Client(intents=discord.Intents.default())
 tree= app_commands.CommandTree(bot)
 
+class teamsmodal2(discord.ui.Modal, title="Teams"):
+    red=discord.ui.TextDisplay("### <:crimsonrubysword:1578073787759460595> Red Team")
+    redplayers = discord.ui.Label(
+        text="Select players",
+        component=discord.ui.UserSelect(
+            placeholder="Select here...",
+            min_values=1,
+            max_values=20,
+            required=True
+        ),
+    )
+    blue=discord.ui.TextDisplay("### <:skybluesword:1578073790187966474> Blue Team")
+    blueplayers = discord.ui.Label(
+            text="Select players",
+            component=discord.ui.UserSelect(
+                placeholder="Select here...",
+                min_values=1,
+                max_values=20,
+                required=True
+            ),
+        )
+    
+    async def on_submit(self, interaction: discord.Interaction):
+        players2= self.redplayers.component.values
+        players3= self.blueplayers.component.values
+        bots=False
+
+        for player in players2:
+            if player.bot == True:
+                bots=True
+                break
+
+        for player in players3:
+            if player.bot == True:
+                bots=True
+                break
+
+        if bots==True:
+            class containererror(discord.ui.LayoutView):    
+                container1 = discord.ui.Container(
+                    discord.ui.TextDisplay(content="**Bots can't play**"),
+                )
+            await interaction.response.send_message(view=containererror())
+        else:
+            text1="**<:crimsonrubysword:1578073787759460595> Red Team**"
+            for player in players2:
+                text1 += f"\n> {player.name}"
+            text1 += "\n\n**<:skybluesword:1578073790187966474> Blue Team**"
+            for player in players3:
+                text1 += f"\n> {player.name}"
+
+            class containerconfirm(discord.ui.LayoutView):    
+                container1 = discord.ui.Container(
+                    discord.ui.TextDisplay(content="## Confirm teams"),
+                    discord.ui.TextDisplay(content=text1),
+                    discord.ui.Separator(visible=False, spacing=discord.SeparatorSpacing.small),
+                    discord.ui.ActionRow(
+                            discord.ui.Button(
+                                style=discord.ButtonStyle.primary,
+                                label="Accept",
+                                custom_id="e50232ae8e62442dd738017a01b4c030",
+                            ),
+                            discord.ui.Button(
+                                style=discord.ButtonStyle.secondary,
+                                label="Edit",
+                                custom_id="2705f358b0d1447ead827021191d32da",
+                            ),
+                    ),
+                )
+
+
+
+
+        await interaction.response.send_message(view=containerconfirm())
+
+
 @bot.event
 async def on_ready():
     print(f"bot ready")
@@ -21,6 +97,13 @@ async def on_ready():
     app_commands.Choice(name="Everyone", value="everyone"),
 ])
 async def play(interaction, option: app_commands.Choice[str]):
-    await interaction.response.send_message(f"test")
+    if option.value == "teams":
+        await interaction.response.send_modal(teamsmodal2())
+    #await interaction.response.send_message(f"")
+
+@bot.event
+async def on_interaction(interaction: discord.Interaction):
+    if interaction.type == discord.InteractionType.component:
+        custom_id = interaction.data["custom_id"]
 
 bot.run(os.environ.get("TOKEN"))
