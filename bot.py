@@ -83,6 +83,34 @@ class teamsmodal2(discord.ui.Modal, title="Teams"):
 
         await interaction.response.send_message(view=containerconfirm())
 
+class finalsetup(discord.ui.Modal, title="Final things"):
+    questions = discord.ui.Label(
+        text="How many questions?",
+        component=discord.ui.Select(
+            placeholder="Select here...",
+            min_values=1,
+            max_values=1,
+            required=True,
+            options=[discord.SelectOption(label="3 questions",value="3"), discord.SelectOption(label="4 questions",value="4"), discord.SelectOption(label="5 questions", value="5"), discord.SelectOption(label="6 questions", value="6"), discord.SelectOption(label="7 questions", value="7"), discord.SelectOption(label="8 questions", value="8"), discord.SelectOption(label="9 questions", value="9"), discord.SelectOption(label="10 questions", value="10")]
+        ),
+    )
+    rounds= discord.ui.Label(
+        text="How many rounds?",
+        component=discord.ui.Select(
+            placeholder="Select here...",
+            min_values=1,
+            max_values=1,
+            required=True,
+            options=[discord.SelectOption(label="1 round", value="1"), discord.SelectOption(label="2 rounds", value="2"), discord.SelectOption(label="3 rounds", value="3"), discord.SelectOption(label="4 rounds", value="4"), discord.SelectOption(label="5 rounds", value="5")]
+        )
+    )
+    
+    async def on_submit(self, interaction: discord.Interaction):
+        #i will do this tomorrow xd
+
+
+        await interaction.response.send_message("")
+
 class triviacontainer(discord.ui.LayoutView):    
     def __init__(self, number, question, option1, option2, option3, option4, color, disabled):
         super().__init__(accent_colour=color)
