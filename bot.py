@@ -83,6 +83,42 @@ class teamsmodal2(discord.ui.Modal, title="Teams"):
 
         await interaction.response.send_message(view=containerconfirm())
 
+class triviacontainer(discord.ui.LayoutView):    
+    def __init__(self, number, question, option1, option2, option3, option4, color, disabled):
+        super().__init__(accent_colour=color)
+        container1 = discord.ui.Container(
+            discord.ui.TextDisplay(content=f"-# {number}"),
+            discord.ui.TextDisplay(content=f"**{question}**"),
+            discord.ui.ActionRow(
+                    discord.ui.Button(
+                        style=discord.ButtonStyle.secondary,
+                        label=f"{option1}",
+                        custom_id=f"trivia-button-option-1-{option1}",
+                        disabled=disabled
+                    ),
+                    discord.ui.Button(
+                        style=discord.ButtonStyle.secondary,
+                        label=f"{option2}",
+                        custom_id=f"trivia-button-option-2-{option2}",
+                        disabled=disabled
+                    ),
+            ),
+            discord.ui.ActionRow(
+                    discord.ui.Button(
+                        style=discord.ButtonStyle.secondary,
+                        label=f"{option3}",
+                        custom_id=f"trivia-button-option-3-{option3}",
+                        disabled=disabled
+                    ),
+                    discord.ui.Button(
+                        style=discord.ButtonStyle.secondary,
+                        label=f"{option4}",
+                        custom_id=f"trivia-button-option-4-{option4}",
+                        disabled=disabled
+                    ),
+            ),
+        )
+        self.add_item(container1)
 
 @bot.event
 async def on_ready():
@@ -99,6 +135,8 @@ async def on_ready():
 async def play(interaction, option: app_commands.Choice[str]):
     if option.value == "teams":
         await interaction.response.send_modal(teamsmodal2())
+    if option.value == "singleplayer":
+        await interaction.response.send_message()
     #await interaction.response.send_message(f"")
 
 @bot.event
